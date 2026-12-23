@@ -580,78 +580,99 @@
 
 <script>
 // Daftar Permainan Bawaan (Bisa ditambah/edit langsung di sini sebelum push ke GitHub)
-const DEFAULT_GAMES = [
+  const DEFAULT_GAMES = [
   {
-    id: 'bedil-jepret',
-    title: 'Bedil Jepret (Pletokan)',
-    icon: '🎋',
-    mapel: 'IPA',
-    topic: 'Tekanan Udara (Hukum Boyle) & Gerak Parabola',
-    desc: 'Simulasi 3 level (Mudah, Sedang, Sukar) bergaya kartun realis Sunda, lengkap dengan kuis 2x2, bagan turnamen 4 tim, narasi audio pembuka, dan piagam juara.',
-    url: 'games/bedil_jepret_pid-v3.html',
-    status: 'ready',
-    tags: ['3 Level', 'Kuis 2x2', 'Turnamen', 'Piagam PNG/PDF'],
-    builtin: true
+    "id": "bedil-jepret",
+    "title": "Bedil Jepret (Pletokan)",
+    "icon": "🎋",
+    "mapel": "IPA",
+    "status": "ready",
+    "topic": "Tekanan Udara (Hukum Boyle) & Gerak Parabola",
+    "url": "bedil_jepret_pid-v3.html",
+    "desc": "Simulasi 3 level (Mudah, Sedang, Sukar) bergaya kartun realis Sunda, lengkap dengan kuis 2x2, bagan turnamen 4 tim, narasi audio pembuka, dan piagam juara.",
+    "tags": [
+      "3 Level",
+      "Kuis 2x2",
+      "Turnamen",
+      "Piagam PNG/PDF"
+    ]
   },
   {
-    id: 'congklak',
-    title: 'Congklak (Dakon)',
-    icon: '🪵',
-    mapel: 'Informatika',
-    topic: 'Algoritma, Looping & Pengenalan Pola',
-    desc: 'Melatih berpikir komputasional melalui distribusi biji congklak, pola perulangan (looping), dan strategi pengambilan keputusan (if-else).',
-    url: 'games/congklak_pid.html',
-    status: 'soon',
-    tags: ['Berpikir Komputasional', '3 Level', 'Mode 2 Tim'],
-    builtin: true
+    "id": "congklak",
+    "title": "Congklak (Dakon)",
+    "icon": "🪵",
+    "mapel": "Informatika",
+    "topic": "Algoritma, Looping & Pengenalan Pola",
+    "desc": "Melatih berpikir komputasional melalui distribusi biji congklak, pola perulangan (looping), dan strategi pengambilan keputusan (if-else).",
+    "url": "games/congklak_pid.html",
+    "status": "soon",
+    "tags": [
+      "Berpikir Komputasional",
+      "3 Level",
+      "Mode 2 Tim"
+    ],
+    "builtin": true
   },
   {
-    id: 'sondah',
-    title: 'Sondah (Engklek)',
-    icon: '🪨',
-    mapel: 'Informatika',
-    topic: 'Dekomposisi, Percabangan & Pathfinding',
-    desc: 'Permainan lompat petak tradisional Sunda yang dipetakan ke urutan langkah algoritma, kondisi aturan gaco, dan jalur terpendek.',
-    url: 'games/sondah_pid.html',
-    status: 'soon',
-    tags: ['Algoritma', 'If-Else', 'PID-Friendly'],
-    builtin: true
+    "id": "sondah",
+    "title": "Sondah (Engklek)",
+    "icon": "🪨",
+    "mapel": "Informatika",
+    "topic": "Dekomposisi, Percabangan & Pathfinding",
+    "desc": "Permainan lompat petak tradisional Sunda yang dipetakan ke urutan langkah algoritma, kondisi aturan gaco, dan jalur terpendek.",
+    "url": "games/sondah_pid.html",
+    "status": "soon",
+    "tags": [
+      "Algoritma",
+      "If-Else",
+      "PID-Friendly"
+    ],
+    "builtin": true
   },
   {
-    id: 'gasing',
-    title: 'Panggal (Gasing)',
-    icon: '🌀',
-    mapel: 'IPA',
-    topic: 'Gaya Gesek, Rotasi & Kesetimbangan',
-    desc: 'Eksplorasi lama putaran gasing berdasarkan besar gaya tarik tali, jenis permukaan lantai, dan titik berat benda.',
-    url: 'games/gasing_pid.html',
-    status: 'soon',
-    tags: ['Gaya & Gerak', 'Grafik Interaktif'],
-    builtin: true
+    "id": "gasing",
+    "title": "Panggal (Gasing)",
+    "icon": "🌀",
+    "mapel": "IPA",
+    "topic": "Gaya Gesek, Rotasi & Kesetimbangan",
+    "desc": "Eksplorasi lama putaran gasing berdasarkan besar gaya tarik tali, jenis permukaan lantai, dan titik berat benda.",
+    "url": "games/gasing_pid.html",
+    "status": "soon",
+    "tags": [
+      "Gaya & Gerak",
+      "Grafik Interaktif"
+    ],
+    "builtin": true
   },
   {
-    id: 'langlayangan',
-    title: 'Langlayangan (Layang-layang)',
-    icon: '🪁',
-    mapel: 'IPA',
-    topic: 'Gaya Angkat Udara, Angin & Tegangan Tali',
-    desc: 'Analisis keseimbangan gaya saat layang-layang mengudara, sudut elevasi, serta pengaruh kecepatan angin terhadap ketinggian.',
-    url: 'games/langlayangan_pid.html',
-    status: 'soon',
-    tags: ['Fluida & Angin', '3 Level'],
-    builtin: true
+    "id": "langlayangan",
+    "title": "Langlayangan (Layang-layang)",
+    "icon": "🪁",
+    "mapel": "IPA",
+    "topic": "Gaya Angkat Udara, Angin & Tegangan Tali",
+    "desc": "Analisis keseimbangan gaya saat layang-layang mengudara, sudut elevasi, serta pengaruh kecepatan angin terhadap ketinggian.",
+    "url": "games/langlayangan_pid.html",
+    "status": "soon",
+    "tags": [
+      "Fluida & Angin",
+      "3 Level"
+    ],
+    "builtin": true
   },
   {
-    id: 'oray-orayan',
-    title: 'Oray-orayan',
-    icon: '🐍',
-    mapel: 'Informatika',
-    topic: 'Struktur Data Antrean (Queue) & Koordinasi',
-    desc: 'Simulasi barisan ular-ularan beserta lirik kakawihan yang dikaitkan dengan pilar berpikir komputasional dan konsep antrean.',
-    url: 'games/oray_orayan_pid.html',
-    status: 'soon',
-    tags: ['Kakawihan', 'Struktur Data'],
-    builtin: true
+    "id": "oray-orayan",
+    "title": "Oray-orayan",
+    "icon": "🐍",
+    "mapel": "Informatika",
+    "topic": "Struktur Data Antrean (Queue) & Koordinasi",
+    "desc": "Simulasi barisan ular-ularan beserta lirik kakawihan yang dikaitkan dengan pilar berpikir komputasional dan konsep antrean.",
+    "url": "games/oray_orayan_pid.html",
+    "status": "soon",
+    "tags": [
+      "Kakawihan",
+      "Struktur Data"
+    ],
+    "builtin": true
   }
 ];
 
