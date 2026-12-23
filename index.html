@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Portal Kaulinan Barudak Sunda — SMP Negeri 3 Bandung</title>
+<style>
+  :root {
+    --pangsi: #2E3A4A;
+    --pangsi-dark: #1F2833;
+    --terakota: #C86D44;
+    --terakota-light: #DF8258;
+    --krem: #F5E6C8;
+    --krem-soft: #FBF4E6;
+    --soga: #8B5A2B;
+    --hijau: #6E8B5B;
+    --hijau-dark: #4F6840;
+    --tinta: #241911;
+    --emas: #D9A036;
+    --putih: #FFFDF8;
+    --shadow: 0 10px 24px rgba(36, 25, 17, 0.14);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+    background: linear-gradient(180deg, #E8F1F4 0%, var(--krem-soft) 45%, var(--krem) 100%);
+    color: var(--tinta);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Header Hero */
+  header {
+    background: linear-gradient(135deg, var(--pangsi-dark) 0%, var(--pangsi) 70%, #3E4F65 100%);
+    color: var(--krem);
+    border-bottom: 5px solid var(--soga);
+    padding: 20px 28px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.22);
+  }
+  .header-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .brand-logo {
+    width: 60px; height: 60px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--terakota) 0%, var(--emas) 100%);
+    border: 3px solid var(--krem);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    flex-shrink: 0;
+  }
+  .brand-text h1 {
+    margin: 0;
+    font-size: clamp(20px, 2.6vw, 30px);
+    letter-spacing: 0.3px;
+    color: #fff;
+  }
+  .brand-text p {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: var(--krem);
+    opacity: 0.92;
+  }
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .btn-hdr {
+    padding: 10px 16px;
+    border-radius: 12px;
+    border: 2px solid var(--krem);
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: transform 0.12s, background 0.15s;
+  }
+  .btn-hdr:hover { background: rgba(255,255,255,0.22); }
+  .btn-hdr:active { transform: scale(0.96); }
+  .btn-hdr.accent {
+    background: var(--terakota);
+    border-color: var(--krem);
+  }
+  .btn-hdr.accent:hover { background: var(--terakota-light); }
+
+  /* Narration Strip */
+  .narration-strip {
+    max-width: 1320px;
+    width: calc(100% - 40px);
+    margin: 18px auto 0;
+    background: var(--putih);
+    border: 3px solid var(--soga);
+    border-radius: 16px;
+    padding: 12px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: var(--shadow);
+  }
+  .narration-info {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 15px; font-weight: 700; color: var(--pangsi);
+  }
+  .narration-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn-audio {
+    padding: 9px 15px;
+    border-radius: 10px;
+    border: 2px solid var(--hijau-dark);
+    background: var(--hijau);
+    color: #fff;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .btn-audio.stop {
+    background: var(--krem);
+    color: var(--tinta);
+    border-color: var(--soga);
+  }
+
+  /* Toolbar Filter & Search */
+  .toolbar {
+    max-width: 1320px;
+    width: calc(100% - 40px);
+    margin: 18px auto 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .filter-group {
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .chip {
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 2px solid var(--soga);
+    background: var(--putih);
+    color: var(--tinta);
+    font-weight: 800;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .chip.active {
+    background: var(--pangsi);
+    color: var(--krem);
+    border-color: var(--pangsi-dark);
+  }
+  .search-box {
+    flex: 1;
+    min-width: 240px;
+    max-width: 380px;
+    position: relative;
+  }
+  .search-box input {
+    width: 100%;
+    padding: 11px 16px 11px 42px;
+    border-radius: 999px;
+    border: 2px solid var(--soga);
+    background: var(--putih);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--tinta);
+    outline: none;
+  }
+  .search-box::before {
+    content: "🔍";
+    position: absolute;
+    left: 14px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 16px;
+  }
+
+  /* Stats Bar */
+  .stats-row {
+    max-width: 1320px;
+    width: calc(100% - 40px);
+    margin: 14px auto 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+  }
+  .stat-card {
+    background: rgba(255,253,248,0.88);
+    border: 2px solid rgba(139, 90, 43, 0.35);
+    border-radius: 14px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .stat-card span { font-size: 13px; font-weight: 700; color: var(--soga); }
+  .stat-card strong { font-size: 24px; color: var(--pangsi); }
+
+  /* Game Cards Grid */
+  main {
+    max-width: 1320px;
+    width: calc(100% - 40px);
+    margin: 20px auto 34px;
+    flex: 1;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: var(--putih);
+    border: 3px solid var(--soga);
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow);
+    transition: transform 0.16s, box-shadow 0.16s;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(36,25,17,0.2);
+  }
+  .card-banner {
+    height: 118px;
+    padding: 16px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    position: relative;
+    border-bottom: 3px solid var(--soga);
+  }
+  .card-banner.ipa {
+    background: linear-gradient(135deg, #2E3A4A 0%, #4F6840 100%);
+  }
+  .card-banner.inf {
+    background: linear-gradient(135deg, #2E3A4A 0%, #8B5A2B 100%);
+  }
+  .card-icon {
+    width: 64px; height: 64px;
+    border-radius: 16px;
+    background: var(--krem);
+    border: 3px solid #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 34px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+  }
+  .badges {
+    display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
+  }
+  .badge {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+  }
+  .badge.ipa { background: var(--hijau); color: #fff; }
+  .badge.inf { background: var(--terakota); color: #fff; }
+  .badge.ready { background: #E3F4D8; color: #264A12; border: 1px solid #6E8B5B; }
+  .badge.soon { background: #FDEBD0; color: #7D4E10; border: 1px solid #D9A036; }
+
+  .card-body {
+    padding: 16px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 8px;
+  }
+  .card-title {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 900;
+    color: var(--pangsi);
+  }
+  .card-meta {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--terakota);
+  }
+  .card-desc {
+    margin: 2px 0 8px;
+    font-size: 14px;
+    line-height: 1.48;
+    color: #3F3124;
+    flex: 1;
+  }
+  .card-tags {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px;
+  }
+  .tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 8px;
+    background: var(--krem);
+    color: var(--pangsi);
+    border: 1px solid rgba(139,90,43,0.3);
+  }
+  .card-footer {
+    display: flex; gap: 8px; align-items: center;
+  }
+  .btn-play {
+    flex: 1;
+    text-align: center;
+    text-decoration: none;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, var(--terakota-light), var(--terakota));
+    color: #fff;
+    font-weight: 900;
+    font-size: 15px;
+    border: 2px solid var(--soga);
+    cursor: pointer;
+    box-shadow: 0 3px 0 var(--soga);
+  }
+  .btn-play:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--soga); }
+  .btn-play.disabled {
+    background: #D8CFC2;
+    color: #6B5D4D;
+    border-color: #B4A796;
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+  .btn-edit {
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 2px solid var(--soga);
+    background: var(--krem);
+    color: var(--pangsi);
+    font-weight: 800;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  .btn-del {
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 2px solid #C2453A;
+    background: #FDECEA;
+    color: #9A2B22;
+    font-weight: 800;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  .btn-hdr.admin-active {
+    background: var(--hijau);
+    border-color: #fff;
+    color: #fff;
+  }
+
+  /* Modal */
+  .overlay {
+    position: fixed; inset: 0;
+    background: rgba(31, 40, 51, 0.78);
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px; z-index: 100;
+  }
+  .overlay.hidden { display: none; }
+  .modal {
+    background: var(--krem-soft);
+    border: 4px solid var(--soga);
+    border-radius: 20px;
+    width: 100%; max-width: 600px;
+    max-height: 92vh; overflow-y: auto;
+    padding: 24px 26px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+  }
+  .modal h2 { margin: 0 0 8px; color: var(--pangsi); font-size: 23px; }
+  .modal p.sub { margin: 0 0 16px; font-size: 14px; color: var(--soga); }
+  .form-row { margin-bottom: 12px; }
+  .form-row label {
+    display: block; font-size: 13px; font-weight: 800;
+    color: var(--pangsi); margin-bottom: 4px;
+  }
+  .form-row input, .form-row select, .form-row textarea {
+    width: 100%; padding: 10px 12px;
+    border-radius: 10px; border: 2px solid var(--soga);
+    background: var(--putih); font-size: 14px; font-family: inherit;
+    color: var(--tinta);
+  }
+  .form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .modal-actions {
+    display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; flex-wrap: wrap;
+  }
+
+  /* Footer */
+  footer {
+    background: var(--pangsi);
+    color: var(--krem);
+    text-align: center;
+    padding: 16px 20px;
+    border-top: 4px solid var(--soga);
+    font-size: 13.5px;
+  }
+  footer strong { color: #fff; }
+  .empty-state {
+    grid-column: 1 / -1;
+    background: var(--putih);
+    border: 3px dashed var(--soga);
+    border-radius: 18px;
+    padding: 40px 20px;
+    text-align: center;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--soga);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-logo">🎮</div>
+      <div class="brand-text">
+        <h1>Portal Kaulinan Barudak Sunda</h1>
+        <p>SMP Negeri 3 Bandung • Laboratorium Interaktif IPA &amp; Informatika (Siap PID &amp; LMS)</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn-hdr" onclick="openModal('guideModal')">📘 Panduan GitHub &amp; LMS</button>
+      <button class="btn-hdr" id="btnAdminToggle" onclick="handleAdminButton()">🔒 Login Admin</button>
+      <button class="btn-hdr accent admin-only" style="display:none;" onclick="openAddModal()">➕ Tambah Permainan</button>
+      <button class="btn-hdr admin-only" style="display:none;" onclick="exportGamesJSON()">💾 Salin Kode GitHub</button>
+    </div>
+  </div>
+</header>
+
+<div class="narration-strip">
+  <div class="narration-info">
+    <span id="narrStatus">🎙️ Sapaan Pembuka: Menyapa Ibu Kepala Sekolah, Guru, &amp; Siswa SMPN 3 Bandung</span>
+  </div>
+  <div class="narration-btns">
+    <button class="btn-audio" onclick="playNarration()">🔊 Putar Sapaan</button>
+    <button class="btn-audio stop" onclick="stopNarration()">⏹ Berhenti</button>
+  </div>
+</div>
+
+<div class="toolbar">
+  <div class="filter-group" id="filterGroup">
+    <button class="chip active" data-filter="all" onclick="setFilter('all', this)">Semua Permainan</button>
+    <button class="chip" data-filter="IPA" onclick="setFilter('IPA', this)">🔬 IPA</button>
+    <button class="chip" data-filter="Informatika" onclick="setFilter('Informatika', this)">💻 Informatika</button>
+    <button class="chip" data-filter="ready" onclick="setFilter('ready', this)">✅ Siap Main</button>
+  </div>
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Cari permainan atau materi..." oninput="renderGames()">
+  </div>
+</div>
+
+<div class="stats-row">
+  <div class="stat-card"><span>Total Kaulinan</span><strong id="stTotal">0</strong></div>
+  <div class="stat-card"><span>Siap Dimainkan</span><strong id="stReady">0</strong></div>
+  <div class="stat-card"><span>Mapel IPA</span><strong id="stIPA">0</strong></div>
+  <div class="stat-card"><span>Mapel Informatika</span><strong id="stINF">0</strong></div>
+</div>
+
+<main>
+  <div class="grid" id="gamesGrid"></div>
+</main>
+
+<footer>
+  <strong>SMP Negeri 3 Bandung</strong> • Portal Media Ajar Digital <em>Kaulinan Barudak Sunda</em> — Terintegrasi Kurikulum IPA &amp; Informatika<br>
+  Siap di-hosting di <strong>GitHub Pages</strong> &amp; disematkan ke <strong>LMS</strong> Sekolah
+</footer>
+
+<!-- Modal Tambah Permainan -->
+<div class="overlay hidden" id="loginModal">
+  <div class="modal" style="max-width:420px; text-align:center;">
+    <h2>🔐 Login Admin Portal</h2>
+    <p class="sub">Masukkan password admin untuk mengaktifkan fitur <strong>Tambah, Edit, &amp; Hapus</strong> permainan.</p>
+    <form onsubmit="submitAdminLogin(event)">
+      <div class="form-row">
+        <input type="password" id="adminPassInput" placeholder="Masukkan password admin..." required style="text-align:center; font-size:16px; font-weight:700;">
+      </div>
+      <div id="loginError" style="color:#C2453A; font-size:13px; font-weight:700; min-height:18px; margin-bottom:6px;"></div>
+      <div class="modal-actions" style="justify-content:center;">
+        <button type="button" class="btn-audio stop" onclick="closeModal('loginModal')">Batal</button>
+        <button type="submit" class="btn-audio">🔓 Masuk Admin</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="overlay hidden" id="addModal">
+  <div class="modal">
+    <h2 id="formModalTitle">➕ Tambah Permainan Baru ke Portal</h2>
+    <p class="sub">Perubahan tersimpan otomatis di browser (<code>localStorage</code>). Untuk menyimpan permanen ke GitHub, gunakan tombol <strong>Salin Kode GitHub</strong> lalu tempel ke <code>DEFAULT_GAMES</code>.</p>
+    <form onsubmit="saveGameForm(event)">
+      <input type="hidden" id="gId" value="">
+      <div class="form-2col">
+        <div class="form-row">
+          <label>Nama Kaulinan</label>
+          <input type="text" id="gTitle" placeholder="Misal: Boy-boyan" required>
+        </div>
+        <div class="form-row">
+          <label>Ikon Emoji</label>
+          <input type="text" id="gIcon" value="🎯" maxlength="4" required>
+        </div>
+      </div>
+      <div class="form-2col">
+        <div class="form-row">
+          <label>Mata Pelajaran</label>
+          <select id="gMapel">
+            <option value="IPA">IPA</option>
+            <option value="Informatika">Informatika</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>Status</label>
+          <select id="gStatus">
+            <option value="ready">Siap Main</option>
+            <option value="soon">Segera Hadir</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <label>Topik Materi</label>
+        <input type="text" id="gTopic" placeholder="Misal: Hukum Newton &amp; Momentum" required>
+      </div>
+      <div class="form-row">
+        <label>Nama File HTML / Link GitHub Pages</label>
+        <input type="text" id="gUrl" placeholder="Misal: games/boy_boyan.html atau https://..." required>
+      </div>
+      <div class="form-row">
+        <label>Deskripsi Singkat</label>
+        <textarea id="gDesc" rows="3" placeholder="Jelaskan kaitan permainan dengan konsep IPA atau Informatika..." required></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-audio stop" onclick="closeModal('addModal')">Batal</button>
+        <button type="submit" class="btn-audio">💾 Simpan ke Portal</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal Panduan GitHub & LMS -->
+<div class="overlay hidden" id="guideModal">
+  <div class="modal">
+    <h2>📘 Panduan Upload ke GitHub Pages &amp; LMS</h2>
+    <p class="sub">Ikuti struktur folder ini agar semua permainan mudah dikelola dan langsung jalan di LMS.</p>
+    <div style="background:var(--putih);border:2px solid var(--soga);border-radius:12px;padding:12px 14px;font-family:monospace;font-size:13px;line-height:1.6;">
+      kaulinan-smpn3bdg/<br>
+      ├── <strong>index.html</strong> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(file portal ini)<br>
+      └── games/<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;├── <strong>bedil_jepret_pid-v3.html</strong><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;├── <strong>congklak_pid.html</strong><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;└── <strong>sondah_pid.html</strong>
+    </div>
+    <ol style="font-size:14px;line-height:1.65;padding-left:20px;margin:14px 0;">
+      <li>Buat repository baru di GitHub (misal: <code>kaulinan-smpn3bdg</code>), set ke <strong>Public</strong>.</li>
+      <li>Upload <code>index.html</code> dan folder <code>games/</code> berisi file HTML simulasi.</li>
+      <li>Aktifkan <strong>Settings → Pages → Branch: main → Save</strong>.</li>
+      <li>Salin link GitHub Pages (contoh: <code>https://username.github.io/kaulinan-smpn3bdg/</code>) lalu tempel ke menu <strong>URL / External Tool / Embed</strong> di LMS sekolah.</li>
+    </ol>
+    <div class="modal-actions">
+      <button type="button" class="btn-audio" onclick="closeModal('guideModal')">Mengerti</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Daftar Permainan Bawaan (Bisa ditambah/edit langsung di sini sebelum push ke GitHub)
+const DEFAULT_GAMES = [
+  {
+    id: 'bedil-jepret',
+    title: 'Bedil Jepret (Pletokan)',
+    icon: '🎋',
+    mapel: 'IPA',
+    topic: 'Tekanan Udara (Hukum Boyle) & Gerak Parabola',
+    desc: 'Simulasi 3 level (Mudah, Sedang, Sukar) bergaya kartun realis Sunda, lengkap dengan kuis 2x2, bagan turnamen 4 tim, narasi audio pembuka, dan piagam juara.',
+    url: 'games/bedil_jepret_pid-v3.html',
+    status: 'ready',
+    tags: ['3 Level', 'Kuis 2x2', 'Turnamen', 'Piagam PNG/PDF'],
+    builtin: true
+  },
+  {
+    id: 'congklak',
+    title: 'Congklak (Dakon)',
+    icon: '🪵',
+    mapel: 'Informatika',
+    topic: 'Algoritma, Looping & Pengenalan Pola',
+    desc: 'Melatih berpikir komputasional melalui distribusi biji congklak, pola perulangan (looping), dan strategi pengambilan keputusan (if-else).',
+    url: 'games/congklak_pid.html',
+    status: 'soon',
+    tags: ['Berpikir Komputasional', '3 Level', 'Mode 2 Tim'],
+    builtin: true
+  },
+  {
+    id: 'sondah',
+    title: 'Sondah (Engklek)',
+    icon: '🪨',
+    mapel: 'Informatika',
+    topic: 'Dekomposisi, Percabangan & Pathfinding',
+    desc: 'Permainan lompat petak tradisional Sunda yang dipetakan ke urutan langkah algoritma, kondisi aturan gaco, dan jalur terpendek.',
+    url: 'games/sondah_pid.html',
+    status: 'soon',
+    tags: ['Algoritma', 'If-Else', 'PID-Friendly'],
+    builtin: true
+  },
+  {
+    id: 'gasing',
+    title: 'Panggal (Gasing)',
+    icon: '🌀',
+    mapel: 'IPA',
+    topic: 'Gaya Gesek, Rotasi & Kesetimbangan',
+    desc: 'Eksplorasi lama putaran gasing berdasarkan besar gaya tarik tali, jenis permukaan lantai, dan titik berat benda.',
+    url: 'games/gasing_pid.html',
+    status: 'soon',
+    tags: ['Gaya & Gerak', 'Grafik Interaktif'],
+    builtin: true
+  },
+  {
+    id: 'langlayangan',
+    title: 'Langlayangan (Layang-layang)',
+    icon: '🪁',
+    mapel: 'IPA',
+    topic: 'Gaya Angkat Udara, Angin & Tegangan Tali',
+    desc: 'Analisis keseimbangan gaya saat layang-layang mengudara, sudut elevasi, serta pengaruh kecepatan angin terhadap ketinggian.',
+    url: 'games/langlayangan_pid.html',
+    status: 'soon',
+    tags: ['Fluida & Angin', '3 Level'],
+    builtin: true
+  },
+  {
+    id: 'oray-orayan',
+    title: 'Oray-orayan',
+    icon: '🐍',
+    mapel: 'Informatika',
+    topic: 'Struktur Data Antrean (Queue) & Koordinasi',
+    desc: 'Simulasi barisan ular-ularan beserta lirik kakawihan yang dikaitkan dengan pilar berpikir komputasional dan konsep antrean.',
+    url: 'games/oray_orayan_pid.html',
+    status: 'soon',
+    tags: ['Kakawihan', 'Struktur Data'],
+    builtin: true
+  }
+];
+
+const STORAGE_KEY = 'kaulinan_portal_games_v2';
+const ADMIN_PASS = 'smpn3bdg';
+let isAdmin = false;
+let activeFilter = 'all';
+
+function getAllGames() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) return JSON.parse(saved);
+  } catch (e) {}
+  return JSON.parse(JSON.stringify(DEFAULT_GAMES));
+}
+function saveAllGames(list) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+}
+
+function handleAdminButton() {
+  if (isAdmin) {
+    isAdmin = false;
+    updateAdminUI();
+    renderGames();
+  } else {
+    document.getElementById('adminPassInput').value = '';
+    document.getElementById('loginError').textContent = '';
+    openModal('loginModal');
+    setTimeout(() => document.getElementById('adminPassInput').focus(), 100);
+  }
+}
+
+function submitAdminLogin(e) {
+  e.preventDefault();
+  const val = document.getElementById('adminPassInput').value.trim();
+  if (val === ADMIN_PASS) {
+    isAdmin = true;
+    closeModal('loginModal');
+    updateAdminUI();
+    renderGames();
+  } else {
+    document.getElementById('loginError').textContent = '❌ Password salah! Coba lagi.';
+  }
+}
+
+function updateAdminUI() {
+  const btn = document.getElementById('btnAdminToggle');
+  btn.textContent = isAdmin ? '🔓 Mode Admin: ON (Logout)' : '🔒 Login Admin';
+  btn.classList.toggle('admin-active', isAdmin);
+  document.querySelectorAll('.admin-only').forEach(el => {
+    el.style.display = isAdmin ? 'inline-block' : 'none';
+  });
+}
+
+function setFilter(f, btn) {
+  activeFilter = f;
+  document.querySelectorAll('#filterGroup .chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  renderGames();
+}
+
+function renderGames() {
+  const all = getAllGames();
+  document.getElementById('stTotal').textContent = all.length;
+  document.getElementById('stReady').textContent = all.filter(g => g.status === 'ready').length;
+  document.getElementById('stIPA').textContent = all.filter(g => g.mapel === 'IPA').length;
+  document.getElementById('stINF').textContent = all.filter(g => g.mapel === 'Informatika').length;
+
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const filtered = all.filter(g => {
+    const matchFilter =
+      activeFilter === 'all' ||
+      (activeFilter === 'ready' && g.status === 'ready') ||
+      g.mapel === activeFilter;
+    const matchSearch = !q ||
+      g.title.toLowerCase().includes(q) ||
+      g.topic.toLowerCase().includes(q) ||
+      g.desc.toLowerCase().includes(q);
+    return matchFilter && matchSearch;
+  });
+
+  const grid = document.getElementById('gamesGrid');
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div class="empty-state">Tidak ada permainan yang cocok dengan pencarianmu.</div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(g => {
+    const isIPA = g.mapel === 'IPA';
+    const isReady = g.status === 'ready';
+    const tagsHtml = (g.tags || []).map(t => `<span class="tag">${t}</span>`).join('');
+    return `
+      <article class="card">
+        <div class="card-banner ${isIPA ? 'ipa' : 'inf'}">
+          <div class="card-icon">${g.icon || '🎮'}</div>
+          <div class="badges">
+            <span class="badge ${isIPA ? 'ipa' : 'inf'}">${g.mapel}</span>
+            <span class="badge ${isReady ? 'ready' : 'soon'}">${isReady ? 'Siap Main' : 'Segera Hadir'}</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">${g.title}</h3>
+          <div class="card-meta">${g.topic}</div>
+          <p class="card-desc">${g.desc}</p>
+          <div class="card-tags">${tagsHtml}</div>
+          <div class="card-footer">
+            ${isReady
+              ? `<a class="btn-play" href="${g.url}">▶ Mainkan Sekarang</a>`
+              : `<button class="btn-play disabled" disabled>⏳ Segera Hadir</button>`
+            }
+            ${isAdmin ? `
+              <button class="btn-edit" title="Edit Permainan" onclick="openEditModal('${g.id}')">✏️</button>
+              <button class="btn-del" title="Hapus Permainan" onclick="deleteGame('${g.id}')">🗑</button>
+            ` : ''}
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+function openAddModal() {
+  if (!isAdmin) return;
+  document.getElementById('formModalTitle').textContent = '➕ Tambah Permainan Baru ke Portal';
+  document.getElementById('gId').value = '';
+  document.getElementById('gTitle').value = '';
+  document.getElementById('gIcon').value = '🎯';
+  document.getElementById('gMapel').value = 'IPA';
+  document.getElementById('gStatus').value = 'ready';
+  document.getElementById('gTopic').value = '';
+  document.getElementById('gUrl').value = '';
+  document.getElementById('gDesc').value = '';
+  openModal('addModal');
+}
+
+function openEditModal(id) {
+  if (!isAdmin) return;
+  const g = getAllGames().find(x => x.id === id);
+  if (!g) return;
+  document.getElementById('formModalTitle').textContent = '✏️ Edit Permainan';
+  document.getElementById('gId').value = g.id;
+  document.getElementById('gTitle').value = g.title;
+  document.getElementById('gIcon').value = g.icon || '🎮';
+  document.getElementById('gMapel').value = g.mapel;
+  document.getElementById('gStatus').value = g.status;
+  document.getElementById('gTopic').value = g.topic;
+  document.getElementById('gUrl').value = g.url;
+  document.getElementById('gDesc').value = g.desc;
+  openModal('addModal');
+}
+
+function saveGameForm(e) {
+  e.preventDefault();
+  if (!isAdmin) return;
+  const list = getAllGames();
+  const id = document.getElementById('gId').value;
+  const payload = {
+    id: id || ('game-' + Date.now()),
+    title: document.getElementById('gTitle').value.trim(),
+    icon: document.getElementById('gIcon').value.trim() || '🎯',
+    mapel: document.getElementById('gMapel').value,
+    status: document.getElementById('gStatus').value,
+    topic: document.getElementById('gTopic').value.trim(),
+    url: document.getElementById('gUrl').value.trim(),
+    desc: document.getElementById('gDesc').value.trim(),
+    tags: id ? ((list.find(x => x.id === id) || {}).tags || ['Kaulinan']) : ['Tambahan']
+  };
+  if (id) {
+    const idx = list.findIndex(x => x.id === id);
+    if (idx !== -1) list[idx] = payload;
+  } else {
+    list.push(payload);
+  }
+  saveAllGames(list);
+  closeModal('addModal');
+  renderGames();
+}
+
+function deleteGame(id) {
+  if (!isAdmin) return;
+  const g = getAllGames().find(x => x.id === id);
+  if (!g) return;
+  if (!confirm(`Yakin ingin menghapus "${g.title}" dari portal?`)) return;
+  saveAllGames(getAllGames().filter(x => x.id !== id));
+  renderGames();
+}
+
+function exportGamesJSON() {
+  const code = 'const DEFAULT_GAMES = ' + JSON.stringify(getAllGames(), null, 2) + ';';
+  navigator.clipboard.writeText(code).then(() => {
+    alert('✅ Kode DEFAULT_GAMES berhasil disalin! Tinggal tempel ke index.html sebelum di-upload ke GitHub Pages.');
+  }).catch(() => {
+    prompt('Salin kode berikut ke index.html:', code);
+  });
+}
+
+function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+// Opening Narration (Offline Web Speech API id-ID)
+const NARRATION_TEXT =
+  "Wilujeng sumping. Yang terhormat Ibu Kepala Sekolah SMP Negeri 3 Bandung, Ibu Mardiyati, " +
+  "Bapak dan Ibu Guru, serta siswa-siswi hebat SMP Negeri 3 Bandung. " +
+  "Selamat datang di Portal Kaulinan Barudak Sunda. " +
+  "Di portal ini, kalian dapat memilih berbagai permainan tradisional Jawa Barat yang terhubung langsung " +
+  "dengan pembelajaran IPA dan Informatika secara seru dan interaktif. Selamat bermain dan belajar!";
+
+function playNarration() {
+  const st = document.getElementById('narrStatus');
+  if (!('speechSynthesis' in window)) {
+    st.textContent = '⚠️ Browser ini belum mendukung narasi suara otomatis.';
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(NARRATION_TEXT);
+  u.lang = 'id-ID'; u.rate = 0.96; u.pitch = 1.0;
+  const v = window.speechSynthesis.getVoices().find(x => x.lang && x.lang.toLowerCase().startsWith('id'));
+  if (v) u.voice = v;
+  u.onstart = () => st.textContent = '🔊 Memutar sapaan pembuka SMP Negeri 3 Bandung...';
+  u.onend = () => st.textContent = '✅ Sapaan selesai. Silakan pilih permainan kaulinan!';
+  window.speechSynthesis.speak(u);
+}
+function stopNarration() {
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  document.getElementById('narrStatus').textContent = '🎙️ Sapaan Pembuka: Menyapa Ibu Kepala Sekolah, Guru, & Siswa SMPN 3 Bandung';
+}
+
+renderGames();
+</script>
+</body>
+</html>
